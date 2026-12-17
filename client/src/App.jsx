@@ -3,7 +3,10 @@ import { Link, NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Search, UserRound, BriefcaseBusiness, LogOut, Star, MapPin, ClipboardList, ShieldCheck } from "lucide-react";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:5000/api" : "https://skilllink-server-eesf.onrender.com/api")
+).replace(/\/+$/, "");
 const api = axios.create({ baseURL: API });
 api.interceptors.request.use(config => {
   const token = localStorage.getItem("skilllink_token");
