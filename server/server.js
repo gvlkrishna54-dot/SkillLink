@@ -40,11 +40,16 @@ const tokenFor = (user) => jwt.sign(
 );
 
 app.get("/", (req, res) => res.json({ message: "SkillLink API is running" }));
-app.get("/api/health", (req, res) => res.json({
+const healthResponse = (req, res) => res.status(200).json({
+  service: "SkillLink API",
   status: "ok",
   database: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
-  razorpayConfigured: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET)
-}));
+  razorpayConfigured: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET),
+  timestamp: new Date().toISOString()
+});
+app.get("/api/health", healthResponse);
+// Short alias for simple uptime checks; keep the existing API health route.
+app.get("/health", healthResponse);
 
 // Authentication
 app.post("/api/auth/register", asyncRoute(async (req, res) => {
