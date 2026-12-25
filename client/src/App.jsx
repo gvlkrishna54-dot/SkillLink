@@ -7,7 +7,7 @@ const API = (
   import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV
     ? "http://localhost:5000/api"
-    : "https://skilllink-of-krishna.onrender.com/api")
+    : "https://skilllink-of-gurijepallikrishna.onrender.com/api")
 ).replace(/\/+$/, "");
 
 const api = axios.create({ baseURL: API });
