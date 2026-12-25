@@ -11,17 +11,24 @@ const { User, WorkerProfile, ServiceRequest, Quotation, Booking, Review } = requ
 const { auth, allow } = require("./middleware");
 
 const app = express();
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
-  .split(",")
-  .map((url) => url.trim().replace(/\/+$/, ""))
-  .filter(Boolean);
+// Allow the configured frontend origin(s), local development, and the current
+// public SkillLink frontend URL. Render does not inherit the local .env file,
+// so keep the production browser origin explicitly allowed as well.
+const allowedOrigins = new Set([
+  ...(process.env.CLIENT_URL || "http://localhost:5173").split(","),
+  "https://skilllink-of-gurijepallikrishna.onrender.com"
+].map((url) => url.trim().replace(/\/+$/, "")).filter(Boolean));
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin.replace(/\/+$/, ""))) {
+    const normalizedOrigin = origin ? origin.replace(/\/+$/, "") : "";
+    if (!origin || allowedOrigins.has("*") || allowedOrigins.has(normalizedOrigin)) {
       return callback(null, true);
     }
+    console.warn("Blocked CORS request from origin:", normalizedOrigin);
     return callback(new Error("CORS origin not allowed"));
-  }
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
 }));
 app.use(express.json({ limit: "1mb" }));
 
