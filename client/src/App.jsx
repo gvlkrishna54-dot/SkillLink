@@ -3,12 +3,17 @@ import { Link, NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Search, UserRound, BriefcaseBusiness, LogOut, Star, MapPin, ClipboardList, ShieldCheck } from "lucide-react";
 
-const API = (
+// Always target the backend API, even if Render's VITE_API_URL setting
+// contains only the service origin and accidentally omits the /api prefix.
+const configuredApiUrl = (
   import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV
-    ? "http://localhost:5000/api"
-    : "https://skilllink-of-gurijepallikrishna.onrender.com/api")
-).replace(/\/+$/, "");
+    ? "http://localhost:5000"
+    : "https://skilllink-of-krishna.onrender.com")
+).trim().replace(/\/+$/, "");
+const API = /\/api$/i.test(configuredApiUrl)
+  ? configuredApiUrl
+  : `${configuredApiUrl}/api`;
 
 const api = axios.create({ baseURL: API });
 api.interceptors.request.use(config => {
