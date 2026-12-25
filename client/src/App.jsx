@@ -9,7 +9,7 @@ const configuredApiUrl = (
   import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV
     ? "http://localhost:5000"
-    : "https://skilllink-of-krishna.onrender.com")
+    : "https://skilllink-of-krishnagurijepalli.onrender.com")
 ).trim().replace(/\/+$/, "");
 const API = /\/api$/i.test(configuredApiUrl)
   ? configuredApiUrl
